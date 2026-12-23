@@ -1,0 +1,16 @@
+/* 彬彬木器工程照片：固定顯示區保留完整屋頂，避免照片比例不同時跳動。 */
+.binbin-stage{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius);background:#101e2a;isolation:isolate}
+.project-cover .binbin-slide{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:0;opacity:0;visibility:hidden;transition:opacity .65s ease,visibility .65s}
+.project-cover .binbin-slide.is-active{opacity:1;visibility:visible;z-index:1}
+.binbin-controls[hidden],.binbin-status[hidden]{display:none}
+.binbin-controls{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 16px;pointer-events:none}
+.binbin-controls button,.binbin-pause{font:inherit;cursor:pointer;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(7,21,34,.83);color:white}
+.binbin-controls button{width:46px;height:46px;font-size:32px;line-height:1;display:grid;place-items:center;pointer-events:auto;padding:0 0 3px}
+.binbin-controls button:hover,.binbin-pause:hover{background:#245b44}
+.binbin-controls button:focus-visible,.binbin-pause:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.binbin-caption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:12px}
+.binbin-status{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.binbin-pause{min-height:32px;padding:3px 12px;font-size:12px}
+.binbin-count{min-width:36px;text-align:right}
+@media(max-width:560px){.binbin-stage{border-radius:14px}.binbin-controls{padding:0 8px}.binbin-controls button{width:40px;height:40px;font-size:27px}.binbin-caption{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.project-cover .binbin-slide{transition:none}}
